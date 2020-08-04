@@ -90,6 +90,26 @@ identifier (which will return), or it runs out of choices (and will return null)
 }
 ```
 
+#### Not selector
+
+Because of the inner workings, the logical negation is archived in an unusual way.
+
+```json
+{
+  "type": "varied-mobs:not",
+  "value": {
+  "type": "varied-mobs:seq",
+    "choices": [
+      {"type": "example-predicate", "value": ""},
+      {"type": "..."},
+    ]
+  }
+}
+```
+when the seq is processed, the first choice is evaluated, if the first selector succeeds then the seq evaluates to `""`,
+otherwise the second selector will be picked. The not selector will always return the result of evaluating `value` unless
+it is an empty identifier, in that case it will return null, as if the whole predicate has failed.
+
 #### Biomes selector
 
 checks that the current mob biome is present in the `"biomes"` list.
