@@ -1,4 +1,4 @@
-# json selector format
+# Json selector format (for 1.17+)
 
 ## Root
 this is the root of the json document
