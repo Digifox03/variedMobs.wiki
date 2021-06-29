@@ -29,7 +29,7 @@ An incomplete list of options (i.e. does not cover all possible options) will re
 | field      | type          | comment                              |
 | ---------- | ------------- | ------------------------------------ |
 | type       | string        | "varied-mobs:range"                  |
-| use        | valueProp     | the numeric value used to select     |
+| when       | valueProp     | the numeric value used to select     |
 | options    | [rangeOption] | the available options to choose from |
 
 
@@ -53,17 +53,19 @@ An incomplete list of options (i.e. does not cover all possible options) will re
 | field      | type           | comment                              |
 | ---------- | -------------- | ------------------------------------ |
 | type       | string         | "varied-mobs:string"                 |
-| use        | stringProp     | the string value used to select      |
+| when       | stringProp     | the string value used to select      |
 | options    | [stringOption] | the available options to choose from |
 
 
 #### String Option
 
-| field        | type          | comment                                                    |
-| ------------ | ------------- | ---------------------------------------------------------- |
-| exact        | string?       | true when the value is equal to this field                 |
-| regex        | regex?        | true when the value contains the pattern in this field     |
-| then         | selector      | if this option is selected then this selector will be used |
+| field                 | type          | comment                                                        |
+| --------------------- | ------------- | -------------------------------------------------------------- |
+| matchExactly          | string?       | true when the value is equal to this field                     |
+| containPattern        | regex?        | true when the value contains the pattern in this field         |
+| doesNotMatchExactly   | string?       | true when the value is not equal to this field                 |
+| doesNotContainPattern | regex?        | true when the value does not contain the pattern in this field |
+| then                  | selector      | if this option is selected then this selector will be used     |
 
 
 ### If
